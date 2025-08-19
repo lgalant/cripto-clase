@@ -1,0 +1,39 @@
+{
+  "name": "criptografia-educativa",
+  "version": "1.0.0",
+  "description": "Aplicación web interactiva para enseñar conceptos de criptografía en el aula universitaria",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "start-node": "npx serve .",
+    "start-php": "php -S localhost:8000",
+    "dev": "python -m http.server 8000 --bind 0.0.0.0",
+    "build": "rm -rf dist && mkdir -p dist && cp -R index.html styles.css script.js README.md dist/"
+  },
+  "keywords": [
+    "criptografia",
+    "educacion",
+    "universidad",
+    "xor",
+    "hash",
+    "rsa",
+    "criptografia-asimetrica",
+    "criptografia-simetrica",
+    "firma-digital"
+  ],
+  "author": "Profesor Universitario",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/usuario/criptografia-educativa.git"
+  },
+  "bugs": {
+    "url": "https://github.com/usuario/criptografia-educativa/issues"
+  },
+  "homepage": "https://github.com/usuario/criptografia-educativa#readme",
+  "devDependencies": {},
+  "dependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

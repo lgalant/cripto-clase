@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criptografía Educativa - Universidad</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-shield-alt"></i> Criptografía Educativa</h1>
+            <p>Demostración interactiva de conceptos fundamentales</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="simetrica">
+                <i class="fas fa-key"></i> Simétrica (XOR)
+            </button>
+            <button class="tab-btn" data-tab="hashing">
+                <i class="fas fa-fingerprint"></i> Hashing
+            </button>
+            <button class="tab-btn" data-tab="asimetrica">
+                <i class="fas fa-exchange-alt"></i> Asimétrica
+            </button>
+        </nav>
+
+        <!-- Tab Simétrica -->
+        <div id="simetrica" class="tab-content active">
+            <div class="section">
+                <h2><i class="fas fa-key"></i> Criptografía Simétrica con XOR</h2>
+                <p class="explanation">
+                    La criptografía simétrica usa la misma clave para encriptar y desencriptar. 
+                    XOR es un operador lógico que funciona perfectamente para esto: A ⊕ B ⊕ B = A
+                </p>
+                
+                <div class="demo-container">
+                    <div class="input-group">
+                        <label for="xor-text">Texto a encriptar:</label>
+                        <input type="text" id="xor-text" placeholder="Escribe tu mensaje aquí..." value="Hola Mundo">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="xor-key">Clave (carácter único):</label>
+                        <input type="text" id="xor-key" placeholder="Clave" value="K" maxlength="1">
+                        <div class="key-binary-display" id="key-binary"></div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="xor-encrypt" class="btn btn-primary">
+                            <i class="fas fa-lock"></i> Encriptar
+                        </button>
+                        <button id="xor-decrypt" class="btn btn-success">
+                            <i class="fas fa-unlock"></i> Desencriptar
+                        </button>
+                    </div>
+                    
+                    <div class="results">
+                        <div class="result-item">
+                            <h4>Texto Original:</h4>
+                            <div class="text-display" id="original-text"></div>
+                            <div class="binary-display" id="original-binary"></div>
+                        </div>
+                        
+                        <div class="result-item">
+                            <h4>Texto Encriptado (Hex):</h4>
+                            <div class="text-display" id="encrypted-text"></div>
+                            <div class="binary-display" id="encrypted-binary"></div>
+                        </div>
+                        
+                        <div class="result-item">
+                            <h4>Texto Desencriptado:</h4>
+                            <div class="text-display" id="decrypted-text"></div>
+                            <div class="binary-display" id="decrypted-binary"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-box">
+                    <h3><i class="fas fa-lightbulb"></i> ¿Cómo funciona XOR?</h3>
+                    <p>XOR (⊕) es un operador lógico que devuelve verdadero solo cuando exactamente uno de los operandos es verdadero:</p>
+                    <ul>
+                        <li>0 ⊕ 0 = 0</li>
+                        <li>0 ⊕ 1 = 1</li>
+                        <li>1 ⊕ 0 = 1</li>
+                        <li>1 ⊕ 1 = 0</li>
+                    </ul>
+                    <p><strong>Propiedad clave:</strong> A ⊕ B ⊕ B = A (la operación es reversible)</p>
+                    <p>Esto te permite ver exactamente cómo cada bit se transforma durante todo el proceso de encriptación y desencriptación.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Hashing -->
+        <div id="hashing" class="tab-content">
+            <div class="section">
+                <h2><i class="fas fa-fingerprint"></i> Hash de Password con SHA-1</h2>
+                <p class="explanation">
+                    Demostración del flujo típico de almacenamiento y verificación de contraseñas usando una función hash.
+                    Aquí usamos SHA-1 con fines educativos. En producción se recomienda usar algoritmos modernos con sal y múltiples iteraciones (p. ej. bcrypt, scrypt, Argon2).
+                </p>
+                
+                <div class="demo-container">
+                    <div class="input-group">
+                        <label for="pwd-store">Password a guardar (se guarda su hash SHA-1):</label>
+                        <input type="text" id="pwd-store" placeholder="Ingresa un password...">
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="btn-store" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Guardar (hash SHA-1)
+                        </button>
+                    </div>
+                    
+                    <div class="hash-results">
+                        <div class="hash-item">
+                            <h4>Hash almacenado (SHA-1):</h4>
+                            <div class="hash-display" id="sha1-stored"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-container">
+                    <div class="input-group">
+                        <label for="pwd-verify">Password a verificar:</label>
+                        <input type="text" id="pwd-verify" placeholder="Vuelve a ingresar el password...">
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="btn-verify" class="btn btn-success">
+                            <i class="fas fa-check"></i> Verificar password
+                        </button>
+                    </div>
+                    
+                    <div class="results">
+                        <div class="result-item">
+                            <h4>Resultado de verificación:</h4>
+                            <div class="text-display" id="verify-result"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-box">
+                    <h3><i class="fas fa-info-circle"></i> Buenas prácticas de almacenamiento de contraseñas</h3>
+                    <ul>
+                        <li><strong>Nunca</strong> guardes contraseñas en texto plano</li>
+                        <li>Usa <strong>sal</strong> aleatoria por usuario y algoritmos resistentes: bcrypt, scrypt, Argon2</li>
+                        <li>Configura <strong>múltiples iteraciones</strong> para aumentar el costo de cómputo</li>
+                        <li>Compara hashes de forma <strong>constante</strong> (tiempo constante) para evitar ataques de timing</li>
+                    </ul>
+                    
+                    <h4><i class="fas fa-code"></i> Formato de hash bcrypt</h4>
+                    <p>Los hashes de bcrypt siguen este formato estándar:</p>
+                    <div class="code-example">
+                        <code>$[algorithm]$[cost]$[salt][hash]</code>
+                    </div>
+                    <p><strong>Ejemplo:</strong> <code>$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewdBPj8J/8KQKq</code></p>
+                    <ul>
+                        <li><strong>$2b$</strong> - Identificador del algoritmo (versión 2b de bcrypt)</li>
+                        <li><strong>12</strong> - Factor de costo (2^12 = 4096 iteraciones)</li>
+                        <li><strong>LQv3c1yqBWVHxkd0LHAkCO</strong> - Salt de 22 caracteres (base64)</li>
+                        <li><strong>Yz6TtxMQJqhN8/LewdBPj8J/8KQKq</strong> - Hash final de 31 caracteres</li>
+                    </ul>
+                    <p><strong>Nota:</strong> En esta demostración usamos SHA-1 simple para fines educativos. En producción, bcrypt y algoritmos similares son mucho más seguros.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Asimétrica -->
+        <div id="asimetrica" class="tab-content">
+            <div class="section">
+                <h2><i class="fas fa-exchange-alt"></i> Criptografía Asimétrica</h2>
+                <p class="explanation">
+                    Usa dos claves: pública y privada. La clave pública se puede compartir, 
+                    la privada debe mantenerse secreta.
+                </p>
+                
+                <div class="scenario-container">
+                    <h3><i class="fas fa-envelope"></i> Escenario 1: Encriptación de Datos</h3>
+                    <p>Encripto con clave pública del destinatario, desencripto con mi clave privada</p>
+                    
+                    <div class="demo-container">
+                        <div class="input-group">
+                            <label for="asym-text">Mensaje a encriptar:</label>
+                            <input type="text" id="asym-text" placeholder="Mensaje secreto..." value="Información confidencial">
+                        </div>
+                        
+                        <div class="key-display">
+                            <div class="key-item">
+                                <h4>Clave Pública (compartida):</h4>
+                                <div class="key-display-text" id="public-key"></div>
+                            </div>
+                            <div class="key-item">
+                                <h4>Clave Privada (secreta):</h4>
+                                <div class="key-display-text" id="private-key"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="button-group">
+                            <button id="asym-encrypt" class="btn btn-primary">
+                                <i class="fas fa-lock"></i> Encriptar con Clave Pública
+                            </button>
+                            <button id="asym-decrypt" class="btn btn-success">
+                                <i class="fas fa-unlock"></i> Desencriptar con Clave Privada
+                            </button>
+                        </div>
+                        
+                        <div class="results">
+                            <div class="result-item">
+                                <h4>Mensaje Encriptado:</h4>
+                                <div class="text-display" id="asym-encrypted"></div>
+                            </div>
+                            <div class="result-item">
+                                <h4>Mensaje Desencriptado:</h4>
+                                <div class="text-display" id="asym-decrypted"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="scenario-container">
+                    <h3><i class="fas fa-signature"></i> Escenario 2: Verificación de Identidad (Firma Digital)</h3>
+                    <p>Firmo con mi clave privada, verifico con mi clave pública</p>
+                    
+                    <div class="demo-container">
+                        <div class="input-group">
+                            <label for="sign-text">Texto para firmar:</label>
+                            <input type="text" id="sign-text" placeholder="Documento a firmar..." value="Acuerdo de confidencialidad">
+                        </div>
+                        
+                        <div class="button-group">
+                            <button id="sign-document" class="btn btn-warning">
+                                <i class="fas fa-signature"></i> Firmar con Clave Privada
+                            </button>
+                            <button id="verify-signature" class="btn btn-info">
+                                <i class="fas fa-check-circle"></i> Verificar con Clave Pública
+                            </button>
+                        </div>
+                        
+                        <div class="results">
+                            <div class="result-item">
+                                <h4>Firma Digital:</h4>
+                                <div class="text-display" id="digital-signature" contenteditable="true" title="Editable: puedes modificar la firma para probar la verificación"></div>
+                            </div>
+                            <div class="result-item">
+                                <h4>Verificación:</h4>
+                                <div class="text-display" id="verification-result"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-box">
+                    <h3><i class="fas fa-lightbulb"></i> Ventajas de la Criptografía Asimétrica</h3>
+                    <ul>
+                        <li><strong>Distribución de claves:</strong> No necesito compartir secretos</li>
+                        <li><strong>Firmas digitales:</strong> Puedo probar que soy quien digo ser</li>
+                        <li><strong>No repudio:</strong> No puedo negar haber enviado un mensaje</li>
+                        <li><strong>Escalabilidad:</strong> Funciona bien en sistemas grandes</li>
+                    </ul>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
